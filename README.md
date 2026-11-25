@@ -4,35 +4,49 @@ MoonTTL 引擎的 **moonx 消费命令面**——薄模块（wasm preferred,moon
 取注册表预编译 wasm → moonrun 执行,消费者零工具链安装）。
 
 引擎 = [thy1016/moonttl](https://www.gitlink.org.cn/thy7/mbt.ttl)
-（Turtle / TriG / N3 / N-Quads 解析与序列化,本模块经 registry 钉
-`mooncmd` 家族同款消费形——engine 仓 + 薄命令面分离）。
+（Turtle / TriG / N3 / N-Quads 解析与序列化,registry 钉
+`thy1016/moonttl@0.3.0`——engine 仓 + 薄命令面分离）。
 
 ## 用法
 
 ```sh
-moonx thy1016/ttl@latest parse <file>       # 解析 + 诊断(quad 计数 + 错误)
-moonx thy1016/ttl@latest canonical <file>   # 规范 N-Quads 输出(c14n)
-moonx thy1016/ttl@latest convert <file> --to nq   # 转 N-Quads
-moonx thy1016/ttl@latest convert <file> --to trig # 转 TriG
+# 解析 + 诊断(四元组计数;错误前 5 条 + 总数)
+moonx thy1016/ttl@latest parse <file>
+# 规范线形输出(N-Quads Quad 线)
+moonx thy1016/ttl@latest canonical <file>
+# 格式换装
+moonx thy1016/ttl@latest convert <file> --to nq       # N-Quads 线
+moonx thy1016/ttl@latest convert <file> --to triples  # N-Triples 线(图名 Drop)
+moonx thy1016/ttl@latest convert <file> --to trig     # TriG 图块形
 ```
 
-格式按扩展名自动选径:`.trig` → TriG · `.ttl` → Turtle · `.n3` → N3 ·
-`.nq` / `.nt` / 其它 → N-Quads。
-
-exit 码:0 成功 / 2 用法 / 3 表读不到 / 4 parse 拒。
+- 源格式按扩展名缺省选径:`.nq` / `.nt` → N-Quads · `.ttl` → Turtle ·
+  `.n3` → N3 · 其它 → TriG 超集;`--from nq|trig|turtle|n3` 显式覆盖。
+- exit 码:0 成功 / 2 用法错 / 3 解析错 / 4 物化·序列化错 / 5 读文件失败。
+- `canonical` 本版 = Quad 线形规范输出(前缀展开 + IRI 绝对形);逐字
+  c14n 的 `canonical_document` 面在 moonttl 主干,registry 0.3.0 冻结件
+  未含——升钉随版。
 
 ## 引擎对照
 
 | 面 | 引擎 |
 |---|---|
-| Turtle / TriG / N3 解析 | `gen_trig` `trig_parser`（`TrigDialect` 三方言） |
-| N-Quads 解析 | `gen_nquads` `NQuadsEngine` + `SliceParser` |
-| 规范 N-Quads | `gen_nquads` `canonical_document`（c14n） |
-| 序列化 | `Serializer`（Quad）/ `TrigSerializer` |
+| Turtle / TriG / N3 解析 | `gen_trig` `TrigEngine` + `TrigSliceParser`(前缀/基面) + `TrigMaterializer` |
+| N-Quads 解析 | `gen_nquads` `NQuadsEngine` + `SliceParser` + `materialize_all` |
+| 线形序列化 | `gen_nquads` `Serializer`(Quad/Triple + GraphPolicy) |
+| TriG 图块序列化 | `gen_trig` `TrigSerializer` |
 
 ## 仓形
 
-本模块 = mooncmd 仓 `ttl` 孤儿分支（独立模块谱系,与 cmd 分支同款
-双径——引擎仓 + 命令面分支分离）;发版 tag 前缀 `ttl-`。
+本模块 = mooncmd 仓 `ttl` 孤儿分支(独立模块谱系,与 cmd 分支同款
+双径——引擎仓 + 命令面分支分离);发版 tag 前缀 `ttl-`。
+
+### 冻结件本地补丁(免再现)
+
+`moonttl@0.3.0` 冻结件 `gen_nquads/iri.mbt` 的 `IriSpan` 触发 moonc ICE
+(`derive(Default)` × 元组别名字段 `Span=(Int,Int)`——native 链接期
+`lookup_scalar unbound scalar`)。本地补丁 = 手写
+`impl Default for IriSpan with default()` 绕开;`moon install` 即还原,
+升钉 moonttl(上游修复后)后补丁自然退役。
 
 License: Apache-2.0。

@@ -4,12 +4,10 @@ import {
   "thy1016/moonttl/gen_nquads" @nquads,
   "thy1016/moonttl/gen_trig" @trig,
   "moonbitlang/core/env",
-  "moonbitlang/async",
   "moonbitlang/async/fs",
-  "moonbitlang/core/encoding/utf8",
   "moonbitlang/x/sys",
 }
 
-supported_targets: "+native+wasm"
+supported_targets = "+native+wasm"
 
 pkgtype(kind: "executable")
