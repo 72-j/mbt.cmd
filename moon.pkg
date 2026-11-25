@@ -1,0 +1,15 @@
+// ttl 根包:moonx 入口(薄启动器)——argv 切子命令(parse / canonical /
+// convert),引擎面全走 thy1016/moonttl registry 钉。
+import {
+  "thy1016/moonttl/gen_nquads" @nquads,
+  "thy1016/moonttl/gen_trig" @trig,
+  "moonbitlang/core/env",
+  "moonbitlang/async",
+  "moonbitlang/async/fs",
+  "moonbitlang/core/encoding/utf8",
+  "moonbitlang/x/sys",
+}
+
+supported_targets: "+native+wasm"
+
+pkgtype(kind: "executable")
