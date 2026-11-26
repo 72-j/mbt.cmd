@@ -133,10 +133,19 @@ handle 直通映射/apply evolve 行/PM 记录面）全机械;`emit` 行 =
 数据;装配（ProcessManagerRunner::new/emit 闭包/SnapshotStore）不
 在词表 = 消费方组合根（红线7 同源,PM 罐哨兵钉死产物零装配体）。
 
+**命名补记**（2026-11-26 拍）：① `saga_id_of` **保留**——saga =
+实例层正典词（EIP/Axon 同用;Commanded v1.0 的 Saga→ProcessManager
+改名只到类型层）,与类型名 ProcessManager 双词并存为立法非漂移;
+② **PM 缩写立法**——枚举面（PmOnError/PmErrorDecision/PmEmitSink）
+用生态惯用缩写,主类型全称,同此立法;③ 历史正文 `ProcessManagerErr`
+等旧名原样保留（当时真名）,现役名 = `ProcessManagerError`
+（0.4.0 命名统一随版,spec §3 活面已拨正）。
+
 ## 变更记录
 
 | 版本 | 日期 | 变更 |
 |---|---|---|
+| v1.5.0 | 2026-11-26 | **ADR-MC-011 命名补记**（saga_id_of 保留拍 + PM 缩写立法拍;历史正文旧名原样,现役名 = ProcessManagerError 0.4.0 随版勘注,spec §3 活面拨正）。 |
 | v1.4.0 | 2026-11-14 | **ADR-MC-011 立条**（Process Manager 框架面:四回调记录面 + 显式泵 + SnapshotStore 复用 + 命令发射注入;词表 gen 化两役切法 13a→13b,13b 同日落地,履行笔见上）。 |
 | v1.3.0 | 2026-11-14 | **ADR-MC-010 立条**（快照自动节律可配置，差值判定 + RouteEnv 槽缺省关闭，模判定退役）；ADR-MC-009 变更记录行补账（役11 立条时漏行）。 |
 | v1.2.0 | 2026-11-07 | **ADR-MC-008 立条**（时间源注入代码化，用户五裁定案 D1–D5：裸 fn 槽 / 两级 / 双槽同形 / RouterBuilder 不动 / 随下版 0.2.3）；红线 6 Supersede 走 const.md v1.2.0 另簿。 |

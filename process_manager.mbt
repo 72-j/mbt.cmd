@@ -7,6 +7,12 @@
 // 崩溃重处理挂账候 store 全局流扩面)。状态持久化复用 SnapshotStore 面
 // (键 = "<pm名>:<saga_id>";同族面零新表)。命令发射 = 注入闭包(组合
 // 自由度:调用方组装 dispatch/Router 任一径)。
+//
+// 缩写立法(2026-11-26 拍):PM = ProcessManager 生态惯用缩写——枚举面
+// (PmOnError/PmErrorDecision/PmEmitSink)用缩写,主类型全称,并存为
+// 立法非漂移;saga = 实例层正典词(saga_id_of 保留,EIP/Axon 同用;
+// Commanded v1.0 的 Saga→ProcessManager 改名只到类型层),与类型名
+// 双词并存同此立法(ADR-MC-011 命名补记)。
 
 ///|
 /// PM 处理错误面(独立 suberror,不混 dispatch 主链 EventSourcingError
