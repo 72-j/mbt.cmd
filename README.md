@@ -41,12 +41,14 @@ moonx thy1016/ttl@latest convert <file> --to trig     # TriG 图块形
 本模块 = mooncmd 仓 `ttl` 孤儿分支(独立模块谱系,与 cmd 分支同款
 双径——引擎仓 + 命令面分支分离);发版 tag 前缀 `ttl-`。
 
-### 冻结件本地补丁(免再现)
+### 冻结件本地补丁(已退役)
 
-`moonttl@0.3.0` 冻结件 `gen_nquads/iri.mbt` 的 `IriSpan` 触发 moonc ICE
+`moonttl@0.3.0` 冻结件 `gen_nquads/iri.mbt` 的 `IriSpan` 曾触发 moonc ICE
 (`derive(Default)` × 元组别名字段 `Span=(Int,Int)`——native 链接期
-`lookup_scalar unbound scalar`)。本地补丁 = 手写
-`impl Default for IriSpan with default()` 绕开;`moon install` 即还原,
-升钉 moonttl(上游修复后)后补丁自然退役。
+`lookup_scalar unbound scalar`),当年以手写
+`impl Default for IriSpan with default()` 绕开。**2026-11-27 退役定谳**:
+moonc v1.0.0-rc1 已修此 ICE——原形 `derive(Eq, Default)` 双腿(native+wasm)
+冷编全绿,盘面冻结件已还原 pristine 形(与 `moon install` 产物同形=幂等,
+本节留作史账)。
 
 License: Apache-2.0。
