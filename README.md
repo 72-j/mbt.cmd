@@ -5,7 +5,7 @@ MoonTTL 引擎的 **moonx 消费命令面**——薄模块（wasm preferred,moon
 
 引擎 = [thy1016/moonttl](https://www.gitlink.org.cn/thy7/mbt.ttl)
 （Turtle / TriG / N3 / N-Quads 解析与序列化,registry 钉
-`thy1016/moonttl@0.4.0`——engine 仓 + 薄命令面分离）。
+`thy1016/moonttl@0.4.1`——engine 仓 + 薄命令面分离）。
 
 ## 用法
 
@@ -25,7 +25,7 @@ moonx thy1016/ttl@latest convert <file> --to trig     # TriG 图块形
   选面律 ADR-TRIG-020)· 其它 → TriG 超集;`--from nq|trig|turtle|n3` 显式覆盖。
 - exit 码:0 成功 / 2 用法错 / 3 解析错 / 4 物化·序列化错 / 5 读文件失败。
 - `canonical` 本版 = Quad 线形规范输出(前缀展开 + IRI 绝对形);逐字
-  c14n 的 `canonical_document` 面 moonttl@0.4.0 已含,ttl 子命令接入另役。
+  c14n 的 `canonical_document` 面 moonttl@0.4.1 已含,ttl 子命令接入另役。
 
 ## 引擎对照
 
