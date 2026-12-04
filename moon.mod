@@ -23,6 +23,8 @@ repository = "https://www.gitlink.org.cn/thy7/mbt.cmd"
 
 license = "Apache-2.0"
 
+readme = "README.md"
+
 keywords = [ "ttl", "trig", "nquads", "n3", "rdf" ]
 
 description = "Thin wasm CLI for MoonTTL: Turtle / TriG / N3 / N-Quads parsing, canonical N-Quads output and format conversion."
