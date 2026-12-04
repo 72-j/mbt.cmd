@@ -70,9 +70,12 @@ fn parse_nq_bytes(
 
 ///|
 /// Trig 族路径(TriG/Turtle/N3 方言):引擎 → 解析(带前缀/基面) → 物化。
+/// base_fallback=file://绝对径(文档无 @base 时的缺省基,与 n3 路径同律,
+/// rdflib publicID 同律;N-Quads 路径不设=规范禁相对 IRI,严拒为对向)。
 fn parse_trig_bytes(
   bytes : Array[Byte],
   dialect : @trig.TrigDialect,
+  file : String,
 ) -> Result[Array[@nquads.QuadEmit], Array[@nquads.ParseError]] {
   let engine = @trig.TrigEngine::from_bytes(bytes, dialect~)
   let parser = @trig.TrigSliceParser::new(engine, bytes[:])
@@ -84,6 +87,7 @@ fn parse_trig_bytes(
       bytes[:],
       parser.prefixes(),
       bases=parser.bases(),
+      base_fallback=Some("file://\{abspath(file)}"),
     )
     let (quads, materialize_errors) = materializer.materialize_all(spans)
     if materialize_errors.length() > 0 {
@@ -174,7 +178,7 @@ async fn load_quads(
   }
   let parsed = match src {
     NQuads => parse_nq_bytes(bytes)
-    TtlFamily(dialect) => parse_trig_bytes(bytes, dialect)
+    TtlFamily(dialect) => parse_trig_bytes(bytes, dialect, file)
     N3V2 => parse_n3v2_bytes(bytes, file)
   }
   match parsed {

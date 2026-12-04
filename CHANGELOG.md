@@ -1,5 +1,11 @@
 # Changelog
 
+## 未发布
+
+- Trig 族路径补 `base_fallback=file://` 缺省基(与 n3 路径同律,rdflib publicID
+  同律):相对 IRI 且无 `@base` 的 `.ttl`/`.trig` 此前死于产品面,现落文件绝对
+  径缺省基;N-Quads 路径保持严拒=N-Quads 规范禁相对 IRI(对向,边界测试钉)。
+
 ## 0.1.1 (2026-12-04)
 
 n3 选面修役(ADR-TRIG-020):`.n3` / `--from n3` 路由专职 N3 引擎

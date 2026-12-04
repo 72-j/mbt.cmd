@@ -41,7 +41,7 @@ test "BOM 头三路径全链" {
   let bom_ttl = utf8_bytes(
     "\u{FEFF}@prefix ex: <http://example.org/> .\nex:s ex:p ex:o .\n",
   )
-  match parse_trig_bytes(bom_ttl, @trig.TrigDialect::Turtle) {
+  match parse_trig_bytes(bom_ttl, @trig.TrigDialect::Turtle, "/tmp/bom.ttl") {
     Ok(quads) => assert_eq(quads.length(), 1)
     Err(errors) => assert_eq("ttl BOM 应容忍", errors[0].to_string())
   }
@@ -56,5 +56,39 @@ test "BOM 头三路径全链" {
   match parse_nq_bytes(bom_nq) {
     Ok(quads) => assert_eq(quads.length(), 1)
     Err(errors) => assert_eq("nq BOM 应容忍", errors[0].to_string())
+  }
+}
+
+///|
+/// Trig 族 base_fallback(2026-12-04 修役):相对 IRI 无 @base 的 .ttl 落
+/// file:// 缺省基(rdflib publicID 同律);.nq 保持严拒=N-Quads 规范禁相对
+/// IRI(moon 对向,边界钉)。
+test "trig 族缺省基与 nq 严拒边界" {
+  let rel_ttl = utf8_bytes("<#s> <#p> <#o> .\n")
+  match parse_trig_bytes(rel_ttl, @trig.TrigDialect::Turtle, "/tmp/rel.ttl") {
+    Ok(quads) => {
+      let text = @nquads.Serializer::new(format=@nquads.SerializeFormat::Quad).serialize_all(
+        quads,
+      ) catch {
+        e => {
+          assert_eq("serialize", e.to_string())
+          ""
+        }
+      }
+      assert_eq(
+        "<file:///tmp/rel.ttl#s> <file:///tmp/rel.ttl#p> <file:///tmp/rel.ttl#o> .\n",
+        text,
+      )
+    }
+    Err(errors) =>
+      assert_eq("ttl 相对 IRI 应落缺省基", errors[0].to_string())
+  }
+  let rel_nq = utf8_bytes(
+    "<http://example.org/s> <http://example.org/p> <rel> .\n",
+  )
+  match parse_nq_bytes(rel_nq) {
+    Ok(_) =>
+      assert_eq("nq 相对 IRI", "应严拒(N-Quads 规范禁相对 IRI)")
+    Err(_) => ()
   }
 }
