@@ -1,11 +1,11 @@
-///| ttl——moonttl@0.3.0(registry 冻结件)的 moonx 消费命令面。
+///| ttl——moonttl@0.4.0(registry 冻结件)的 moonx 消费命令面。
 /// 子命令:
 ///   ttl parse <file> [--from nq|trig|turtle|n3]  解析 → 四元组计数
 ///   ttl canonical <file> [--from ...]            解析+物化 → N-Quads 线形输出
 ///   ttl convert <file> [--from ...] --to nq|triples|trig  线形/块形换装
 /// 退出码:0 成功 / 2 用法错 / 3 解析错 / 4 物化·序列化错 / 5 读文件失败。
 /// 注:canonical 本版 = 线形规范输出(逐字 c14n 的 canonical_document 面
-/// 在 moonttl 主干,registry 0.3.0 冻结件未含)。
+/// 在 moonttl 主干,registry 0.4.0 冻结件未含)。
 /// n3 选面(ADR-TRIG-020):.n3 / --from n3 → 专职 N3 引擎 gen_n3v2
 /// (公式项/量词/is-of 文法全域);gen_trig::N3 子集档退居引擎内部面。
 
@@ -30,7 +30,7 @@ priv struct Options {
 /// 用法文本。
 fn usage() -> String {
   (
-    #|ttl — thy1016/moonttl@0.3.0 消费命令面
+    #|ttl — thy1016/moonttl@0.4.0 消费命令面
     #|
     #|用法:
     #|  ttl parse <file> [--from nq|trig|turtle|n3]       解析并报告四元组计数
@@ -187,18 +187,18 @@ async fn load_quads(
 }
 
 ///|
-/// 序列化结果落 stdout(成功 0 / 失败 4)。
-fn print_serialized(result : Result[String, @nquads.ParseError]) -> Int32 {
-  match result {
-    Ok(text) => {
-      println(text)
-      0
-    }
-    Err(e) => {
+/// 序列化结果落 stdout(成功 0 / 失败 4)。moonttl 0.4.0 序列化器签名 =
+/// String raise ParseError(0.3.0 冻件为 Result 形,升钉随版适配)——raise
+/// 面经闭包入本 helper 统一收敛出口。
+fn emit_serialized(f : () -> String raise @nquads.ParseError) -> Int32 {
+  let text = f() catch {
+    e => {
       println("serialize error: \{e.to_string()}")
-      4
+      return 4
     }
   }
+  println(text)
+  0
 }
 
 ///|
@@ -290,11 +290,11 @@ async fn op_canonical(opts : ArrayView[String]) -> Int32 {
       match load_quads(options.file, options.src) {
         Err(code) => code
         Ok(quads) =>
-          print_serialized(
+          emit_serialized(() => {
             @nquads.Serializer::new(format=@nquads.SerializeFormat::Quad).serialize_all(
               quads,
-            ),
-          )
+            )
+          })
       }
   }
 }
@@ -322,20 +322,21 @@ async fn op_convert(opts : ArrayView[String]) -> Int32 {
 fn serialize_to(target : String, quads : Array[@nquads.QuadEmit]) -> Int32 {
   match target {
     "nq" | "nquads" =>
-      print_serialized(
+      emit_serialized(() => {
         @nquads.Serializer::new(format=@nquads.SerializeFormat::Quad).serialize_all(
           quads,
-        ),
-      )
+        )
+      })
     "triples" =>
       // N-Triples 无图位——图名带 Drop 策略(strict 缺省 = 带图四元组拒序列化)
-      print_serialized(
+      emit_serialized(() => {
         @nquads.Serializer::new(
           format=@nquads.SerializeFormat::Triple,
           graph_policy=Drop,
-        ).serialize_all(quads),
-      )
-    "trig" => print_serialized(@trig.TrigSerializer::new().serialize(quads))
+        ).serialize_all(quads)
+      })
+    "trig" =>
+      emit_serialized(() => @trig.TrigSerializer::new().serialize(quads))
     _ => {
       println("未知目标格式: \{target}(可选 nq|triples|trig)")
       2

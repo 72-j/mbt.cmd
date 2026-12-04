@@ -5,8 +5,10 @@
 n3 选面修役(ADR-TRIG-020):`.n3` / `--from n3` 路由专职 N3 引擎
 `gen_n3v2`(公式项/量词/is-of 文法全域;此前 gen_trig::N3 子集档——真 N3
 文件产品面死,timbl-card.n3 CODE 3 → 87 quads)+ `base_fallback=file://`
-缺省基(rdflib publicID 同律)。IriSpan ICE 补丁重施(11-27 退役定谳在
-moonc v1.0.0-rc1 下证伪:pristine 双腿冷编复 ICE)。
+缺省基(rdflib publicID 同律)。依赖升钉 moonttl@0.3.0 → **0.4.0**(发版
+前置序=ICE 链:0.3.0 pristine 冻件 registry 构建必红):BOM 文档头容忍+
+字面量合法化随版到位;序列化器签名 `Result`→`String raise` 适配
+(emit_serialized);IriSpan 本地补丁退役(上游定形随版)。
 
 ## 0.1.0 (2026-11-25)
 
