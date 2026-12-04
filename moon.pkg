@@ -3,6 +3,7 @@
 import {
   "thy1016/moonttl/gen_nquads" @nquads,
   "thy1016/moonttl/gen_trig" @trig,
+  "thy1016/moonttl/gen_n3v2" @n3v2,
   "moonbitlang/core/env",
   "moonbitlang/async/fs",
   "moonbitlang/x/sys",
