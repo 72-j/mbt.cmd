@@ -1,6 +1,4 @@
+// "is-main": false 已删(0.1.20261207 升格 Error [0027];false 本是缺省)
+// options() 空壳随之退役。
 import {
 }
-
-options(
-  "is-main": false,
-)
