@@ -4,5 +4,5 @@ import {
 }
 
 // [0102] pub_struct_all_private——opaque 封装族形(Reader[Env,A] pub 壳+私场+::new;
-owl 家族区裁先例 2026-12-25),deny-warn 门单码降级
+// owl 家族区裁先例 2026-12-25),deny-warn 门单码降级
 warnings = "-102"
