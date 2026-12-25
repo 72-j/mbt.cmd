@@ -50,7 +50,7 @@ runs:
         # 本仓已知良好工具链（2026-11-19 所录：20261117 于本地全门绿——root 21/
         # bank 22/handwritten 7/demo PASS/fmt --check 净；CI 三 OS test 腿全绿,
         # Static .mbti 漂移同日修;偏差只警告，不阻塞。
-        known_good="0.1.20261117"
+        known_good="0.1.20261218"
         installed="$(moon --version | head -n 1 | awk '{print $2}')"
         # 绊线语义(2026-12-25 收窄,jsonld 97116ef 族先例):latest 通道本随官方
         # 前行,runner 装新版是常态而非漂移——仅「旧于已知良好」=链回退才报警;
